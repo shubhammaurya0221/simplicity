@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: #fff;
+}
+
+.container-wide {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.kufam-custom {
+  font-family: "Kufam", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Animations: lightweight, dependency-free */
+:root {
+  --anim-duration: 700ms;
+  --anim-ease: cubic-bezier(.2,.9,.2,1);
+}
+
+.animate-fade-up,
+.animate-zoom-in,
+.animate-slide-left {
+  opacity: 0;
+  transform-origin: center;
+  transition: opacity var(--anim-duration) var(--anim-ease), transform var(--anim-duration) var(--anim-ease);
+}
+
+.animate-fade-up { transform: translateY(18px); }
+.in-view .animate-fade-up,
+.in-view.animate-fade-up { opacity: 1; transform: translateY(0); }
+
+.animate-zoom-in { transform: scale(.96); }
+.in-view .animate-zoom-in,
+.in-view.animate-zoom-in { opacity: 1; transform: scale(1); }
+
+.animate-slide-left { transform: translateX(20px); }
+.in-view .animate-slide-left,
+.in-view.animate-slide-left { opacity: 1; transform: translateX(0); }
+
+@keyframes floaty { 0% { transform: translateY(0);} 50% { transform: translateY(-8px);} 100% { transform: translateY(0);} }
+.animate-float { animation: floaty 6s ease-in-out infinite; }
+
+.micro-hover\:lift:hover { transform: translateY(-6px); transition: transform 220ms var(--anim-ease); }
